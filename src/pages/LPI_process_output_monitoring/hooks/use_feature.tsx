@@ -3,8 +3,8 @@ import axios from "axios";
 import qs from "qs";
 
 export const Use_feature = () => {
-  const [selectMachine, setSelectMachine] = useState<string>("");
-  const [uniqueMachine, setUniqueMachine] = useState<string[]>([]);
+  const [selectMachine, setSelectMachine] = useState<string | string[]>("");
+  const [uniqueMachine, setUniqueMachine] = useState<{ mc: string }[]>([]);
   const [loadingTable, setLoadingTable] = useState<boolean>(false);
   const [error, setError] = useState<boolean>(false);
   const [tableData, setTableData] = useState<[]>([]);
@@ -60,7 +60,12 @@ export const Use_feature = () => {
   }, []);
 
   useEffect(() => {
-    fetchTableData();
+    if (!selectMachine || selectMachine.length === 0) {
+      setTableData([]);
+      return;
+    } else {
+      fetchTableData();
+    }
   }, [selectMachine]);
 
   return {

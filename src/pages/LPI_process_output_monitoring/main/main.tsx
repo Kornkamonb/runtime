@@ -9,16 +9,10 @@ const LPI_process_output_monitoring = () => {
     setSelectMachine,
 
     uniqueMachine,
-    setUniqueMachine,
 
     loadingTable,
-    setLoadingTable,
-
-    error,
-    setError,
 
     tableData,
-    setTableData,
   } = Use_feature();
 
   const columns: GridColDef[] = [
