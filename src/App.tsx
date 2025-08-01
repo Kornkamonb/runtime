@@ -13,7 +13,9 @@ import {
   createTheme,
 } from "@mui/material/styles";
 // Lazy load components
-const Home = React.lazy(() => import("@/pages/Homepage/Homepage"));
+const LPI_process_output_monitoring = React.lazy(
+  () => import("@/pages/LPI_process_output_monitoring/main/main")
+);
 
 function App() {
   const [themeColors, setThemeColors] = useState<any>({});
@@ -81,17 +83,20 @@ function App() {
         <BrowserRouter>
           <Suspense fallback={<Loading />}>
             <Routes>
-              <Route path="/template-typescript" element={<Layout />}>
+              <Route path="/smart-runtime-lpi-lse" element={<Layout />}>
                 {/* Public Routes */}
                 <Route
                   index
                   element={
-                    <Navigate to="/template-typescript/homepage" replace />
+                    <Navigate
+                      to="/smart-runtime-lpi-lse/LPI_process_output_monitoring"
+                      replace
+                    />
                   }
                 />
                 <Route
-                  path="/template-typescript/homepage"
-                  element={<Home />}
+                  path="/smart-runtime-lpi-lse/LPI_process_output_monitoring"
+                  element={<LPI_process_output_monitoring />}
                 />
               </Route>
             </Routes>

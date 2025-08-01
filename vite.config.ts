@@ -15,9 +15,9 @@ const manifestForPlugIn: Partial<VitePWAOptions> = {
   },
   includeAssets: ["favicon.ico", "apple-touch-icon.png", "masked-icon.svg"],
   manifest: {
-    name: "React-template-typescript",
-    short_name: "template-typescript",
-    description: "I am a React-template-typescript",
+    name: "React-smart-runtime-lpi-lse",
+    short_name: "smart-runtime-lpi-lse",
+    description: "Smart-runtime-lpi-lse",
     icons: [
       {
         src: "/public/icon/FujiLogo.png",
@@ -53,9 +53,8 @@ const manifestForPlugIn: Partial<VitePWAOptions> = {
   },
 };
 export default defineConfig({
-  plugins: [react(), VitePWA(manifestForPlugIn), tailwindcss(),
-  ],
-  base: "/template-typescript",
+  plugins: [react(), VitePWA(manifestForPlugIn), tailwindcss()],
+  base: "/smart-runtime-lpi-lse",
   build: {
     sourcemap: true,
   },

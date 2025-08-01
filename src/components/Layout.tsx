@@ -11,8 +11,8 @@ const Layout = () => {
         <Navbar />
       </header> */}
       <header>
-        {location.pathname === "/template-typescript/login" ||
-        location.pathname === "/template-typescript/register" ? null : (
+        {location.pathname === "/smart-runtime-lpi-lse/login" ||
+        location.pathname === "/smart-runtime-lpi-lse/register" ? null : (
           <Navbar />
         )}
       </header>

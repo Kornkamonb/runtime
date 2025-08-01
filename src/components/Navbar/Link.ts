@@ -15,10 +15,13 @@ interface Link {
 // Component ที่ใช้กำหนดข้อมูล Link
 export const Link = () => {
   const Grp1: Link = {
-    Title: "TITLE",
+    Title: "Smart Runtime LPI LSE",
     Iconsmain: Iconsmain, // ใช้การ import รูปภาพที่ถูกต้อง
     SubPath: [
-      { path: "/template-typescript/homepage", label: "Template Typescript" },
+      {
+        path: "/smart-runtime-lpi-lse/LPI_process_output_monitoring",
+        label: "LPI Process Output Monitoring",
+      },
     ],
   };
 

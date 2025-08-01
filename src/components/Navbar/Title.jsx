@@ -3,8 +3,8 @@ import { useLocation } from "react-router-dom";
 
 // Title mappings for paths
 const titleMap = {
-  "/template-typescript": "Template Typescript",
-  "/template-typescript/homepage": "Template Typescript",
+  "/smart-runtime-lpi-lse/LPI_process_output_monitoring":
+    "LPI Process Output Monitoring",
 };
 
 function Title() {
