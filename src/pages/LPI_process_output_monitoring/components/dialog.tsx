@@ -46,12 +46,14 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
       align: "center",
     },
     {
-      field: "now_run_lot",
-      headerName: "Run Lot",
-      minWidth: 140,
+      field: "run_time_min",
+      headerName: "Run (min)",
+      minWidth: 110,
+      type: "number",
       headerAlign: "center",
       align: "center",
     },
+
     {
       field: "now_run_prd",
       headerName: "Run Product",
@@ -60,9 +62,16 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
       align: "center",
     },
     {
+      field: "now_run_lot",
+      headerName: "Run Lot",
+      minWidth: 140,
+      headerAlign: "center",
+      align: "center",
+    },
+    {
       field: "exp_sht",
       headerName: "EXP SHT",
-      minWidth: 110,
+      minWidth: 80,
       type: "number",
       headerAlign: "center",
       align: "center",
@@ -70,31 +79,15 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
     {
       field: "no_exp_sht",
       headerName: "No EXP SHT",
-      minWidth: 130,
+      minWidth: 80,
       type: "number",
       headerAlign: "center",
       align: "center",
     },
     {
       field: "total_output_sht",
-      headerName: "Total Output SHT",
-      minWidth: 160,
-      type: "number",
-      headerAlign: "center",
-      align: "center",
-    },
-    {
-      field: "percent_retry_exp",
-      headerName: "Retry EXP (%)",
-      minWidth: 140,
-      type: "number",
-      headerAlign: "center",
-      align: "center",
-    },
-    {
-      field: "run_time_min",
-      headerName: "Run Time (min)",
-      minWidth: 140,
+      headerName: "Total SHT",
+      minWidth: 40,
       type: "number",
       headerAlign: "center",
       align: "center",
@@ -102,7 +95,7 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
     {
       field: "ev_output",
       headerName: "EV Output",
-      minWidth: 140,
+      minWidth: 120,
       headerAlign: "center",
       align: "center",
       renderCell: (params: any) => {
@@ -121,6 +114,14 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
           </div>
         );
       },
+    },
+    {
+      field: "percent_retry_exp",
+      headerName: "Retry (%)",
+      minWidth: 80,
+      type: "number",
+      headerAlign: "center",
+      align: "center",
     },
     {
       field: "judge_percer_rework",
