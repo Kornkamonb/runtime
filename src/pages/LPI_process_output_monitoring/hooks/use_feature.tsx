@@ -8,6 +8,9 @@ export const Use_feature = () => {
   const [loadingTable, setLoadingTable] = useState<boolean>(false);
   const [error, setError] = useState<boolean>(false);
   const [tableData, setTableData] = useState<[]>([]);
+  const [dataDialog, setDataDialog] = useState<[]>([]);
+  const [openDialog, setOpenDialog] = useState(false);
+  const [selectedItemCode, setSelectedItemCode] = useState<string | null>(null);
 
   const fetchUniqueMachine = async () => {
     const url = `${
@@ -55,6 +58,27 @@ export const Use_feature = () => {
     }
   };
 
+  const fetchDataDialog = async () => {
+    const url = `${
+      import.meta.env.VITE_IP_API_NEST
+    }/smart-runtime-lpi-lse/smart-lpi-output-monitor/get-data-dialog`;
+
+    try {
+      setLoadingTable(true);
+      const response = await axios.get(url);
+      setDataDialog(response.data.data); // ส่งเข้า Autocomplete
+    } catch (err: any) {
+      setError(err.message || "Something went wrong");
+    } finally {
+      setLoadingTable(false);
+      setOpenDialog(true);
+    }
+  };
+
+  const handleCloseDialog = () => {
+    setOpenDialog(false);
+  };
+
   useEffect(() => {
     fetchUniqueMachine();
   }, []);
@@ -83,5 +107,15 @@ export const Use_feature = () => {
 
     tableData,
     setTableData,
+
+    dataDialog,
+    openDialog,
+
+    selectedItemCode,
+
+    handleCloseDialog,
+
+    fetchDataDialog,
+    setSelectedItemCode,
   };
 };

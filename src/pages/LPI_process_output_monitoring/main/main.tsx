@@ -3,6 +3,8 @@ import Daisyui_autocomplete from "../components/Autocomplete";
 import Table_MUIX from "../components/Table_MUI";
 import { GridColDef } from "@mui/x-data-grid";
 
+import PosmItemDialog from "../components/dialog";
+
 const LPI_process_output_monitoring = () => {
   const {
     selectMachine,
@@ -13,6 +15,14 @@ const LPI_process_output_monitoring = () => {
     loadingTable,
 
     tableData,
+    openDialog,
+
+    selectedItemCode,
+
+    handleCloseDialog,
+    fetchDataDialog,
+
+    dataDialog,
   } = Use_feature();
 
   const columns: GridColDef[] = [
@@ -264,17 +274,28 @@ const LPI_process_output_monitoring = () => {
 
   return (
     <div className="p-4">
-      <div className="grid grid-cols-3 mb-4">
-        <Daisyui_autocomplete
-          options={uniqueMachine}
-          value={selectMachine}
-          onChange={setSelectMachine}
-          label="Machine"
-          optionKey="mc"
-          placeholder="Select Machine NO"
-          multiple
-        />
+      <div className="grid grid-cols-4 mb-4">
+        <div>
+          <Daisyui_autocomplete
+            options={uniqueMachine}
+            value={selectMachine}
+            onChange={setSelectMachine}
+            label="Machine"
+            optionKey="mc"
+            placeholder="Select Machine NO"
+            multiple
+          />
+        </div>
+        <div className="col-start-5">
+          <button
+            onClick={fetchDataDialog}
+            className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600"
+          >
+            Current machine status (all MC)
+          </button>
+        </div>
       </div>
+
       <div className="w-full">
         <Table_MUIX
           datas={tableData}
@@ -284,6 +305,13 @@ const LPI_process_output_monitoring = () => {
           height={650}
         />
       </div>
+
+      <PosmItemDialog
+        open={openDialog}
+        onClose={handleCloseDialog}
+        itemCode={selectedItemCode}
+        tableData={dataDialog}
+      />
     </div>
   );
 };
