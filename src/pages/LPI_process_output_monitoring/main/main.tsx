@@ -2,6 +2,7 @@ import { Use_feature } from "../hooks/use_feature";
 import Daisyui_autocomplete from "../components/Autocomplete";
 import Table_MUIX from "../components/Table_MUI";
 import { GridColDef } from "@mui/x-data-grid";
+import ChartDialog from "../components/ChartDialog";
 
 import PosmItemDialog from "../components/dialog";
 
@@ -23,6 +24,14 @@ const LPI_process_output_monitoring = () => {
     fetchDataDialog,
 
     dataDialog,
+    chartData,
+
+    handleMcClick,
+    openChartDialog,
+
+    handleCloseChartDialog,
+
+    selectedMc,
   } = Use_feature();
 
   const columns: GridColDef[] = [
@@ -34,14 +43,7 @@ const LPI_process_output_monitoring = () => {
       headerAlign: "center",
       align: "center",
     },
-    // {
-    //   field: "process",
-    //   headerName: "Process",
-    //   minWidth: 100,
-    //   flex: 1,
-    //   headerAlign: "center",
-    //   align: "center",
-    // },
+
     {
       field: "mc",
       headerName: "Machine",
@@ -311,6 +313,14 @@ const LPI_process_output_monitoring = () => {
         onClose={handleCloseDialog}
         itemCode={selectedItemCode}
         tableData={dataDialog}
+        handleMcClick={handleMcClick}
+      />
+
+      <ChartDialog
+        open={openChartDialog}
+        onClose={handleCloseChartDialog}
+        data={chartData}
+        title={`Chart for Machine: ${selectedMc}`}
       />
     </div>
   );

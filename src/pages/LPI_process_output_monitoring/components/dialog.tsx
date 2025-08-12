@@ -1,7 +1,6 @@
 import React from "react";
 import { Dialog, DialogTitle, DialogContent, Button } from "@mui/material";
-import Table_MUIX from "../components/Table_MUI"; // import component ของคุณเอง
-
+import Table_MUIX from "../components/Table_MUI";
 import { GridColDef } from "@mui/x-data-grid";
 
 interface PosmItemData {
@@ -21,6 +20,7 @@ interface PosmItemDialogProps {
   itemCode: string | null;
   tableData: PosmItemData[];
   loading?: boolean;
+  handleMcClick: (row: any) => void; // เพิ่ม
 }
 
 const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
@@ -29,6 +29,7 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
   itemCode,
   tableData,
   loading = false,
+  handleMcClick,
 }) => {
   const columns: GridColDef[] = [
     {
@@ -44,6 +45,16 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
       minWidth: 140,
       headerAlign: "center",
       align: "center",
+      renderCell: (params: any) => {
+        return (
+          <span
+            onClick={() => handleMcClick(params.value)}
+            className="text-blue-500 cursor-pointer underline"
+          >
+            {params.value}
+          </span>
+        );
+      },
     },
     {
       field: "run_time_min",

@@ -11,6 +11,21 @@ export const Use_feature = () => {
   const [dataDialog, setDataDialog] = useState<[]>([]);
   const [openDialog, setOpenDialog] = useState(false);
   const [selectedItemCode, setSelectedItemCode] = useState<string | null>(null);
+  const [chartData, setChartData] = useState<[]>([]);
+
+  const [selectedMc, setSelectedMc] = useState<string | null>(null);
+  const [openChartDialog, setOpenChartDialog] = useState(false);
+
+  const handleMcClick = (mc: string) => {
+    fetchChartData(mc); // ดึงข้อมูลกราฟด้วย mc ที่คลิก
+    setSelectedMc(mc);
+    setOpenChartDialog(true);
+    // setOpenDialog(false);
+  };
+
+  const handleCloseChartDialog = () => {
+    setOpenChartDialog(false);
+  };
 
   const fetchUniqueMachine = async () => {
     const url = `${
@@ -75,6 +90,24 @@ export const Use_feature = () => {
     }
   };
 
+  const fetchChartData = async (mc: string) => {
+    const url = `${
+      import.meta.env.VITE_IP_API_NEST
+    }/smart-runtime-lpi-lse/smart-lpi-output-monitor/get-chart-data`;
+
+    try {
+      setLoadingTable(true);
+      const response = await axios.get(url, {
+        params: { mc },
+      });
+      setChartData(response.data.data);
+    } catch (err: any) {
+      setError(err.message || "Something went wrong");
+    } finally {
+      setLoadingTable(false);
+    }
+  };
+
   const handleCloseDialog = () => {
     setOpenDialog(false);
   };
@@ -117,5 +150,14 @@ export const Use_feature = () => {
 
     fetchDataDialog,
     setSelectedItemCode,
+    chartData,
+
+    handleMcClick,
+    openChartDialog,
+
+    handleCloseChartDialog,
+
+    selectedMc,
+    setSelectedMc,
   };
 };
