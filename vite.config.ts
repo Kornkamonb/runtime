@@ -13,6 +13,9 @@ const manifestForPlugIn: Partial<VitePWAOptions> = {
   devOptions: {
     enabled: true, // เปิดใช้งาน PWA ระหว่างการพัฒนา (optional)
   },
+  workbox: {
+    maximumFileSizeToCacheInBytes: 10 * 1024 * 1024, // 10 MB
+  },
   includeAssets: ["favicon.ico", "apple-touch-icon.png", "masked-icon.svg"],
   manifest: {
     name: "React-smart-runtime-lpi-lse",
