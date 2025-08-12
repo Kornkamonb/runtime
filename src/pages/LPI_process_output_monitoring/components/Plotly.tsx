@@ -31,7 +31,7 @@ const SummaryChart = ({
     const categories = data.map((item) =>
       dayjs
         .utc(item.formatted_4hr_block)
-        .tz("Asia/Bangkok")
+        // .tz("Asia/Bangkok")
         .format("YYYY-MM-DD HH:mm")
     );
 
