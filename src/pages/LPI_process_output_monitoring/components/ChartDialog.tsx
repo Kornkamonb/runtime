@@ -17,9 +17,8 @@ const ChartDialog: React.FC<ChartDialogProps> = ({
 }) => {
   return (
     <Dialog open={open} onClose={onClose} maxWidth="xl" fullWidth>
-      <DialogTitle>{}</DialogTitle>
       <DialogContent>
-        <div className="w-full mb-6">
+        <div className="w-full mb-6 mt-2">
           <SummaryChart data={data} title={title} />
         </div>
         <Button onClick={onClose} sx={{ mt: 4 }}>
