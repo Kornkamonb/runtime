@@ -1,5 +1,5 @@
 import React from "react";
-import { Dialog, DialogTitle, DialogContent, Button } from "@mui/material";
+import { Dialog, DialogContent, Button } from "@mui/material";
 import SummaryChart from "../components/Plotly";
 
 interface ChartDialogProps {
