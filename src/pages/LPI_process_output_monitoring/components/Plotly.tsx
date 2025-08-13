@@ -43,7 +43,7 @@ const SummaryChart = ({
       x: categories,
       y: exp,
       type: "bar" as const,
-      name: "Exposure",
+      name: "Output Exposure (sht)",
       marker: {
         color: exp.map(() => "#FF6B6B"),
         line: {
@@ -52,10 +52,18 @@ const SummaryChart = ({
         },
         opacity: 0.85,
       },
+      text: exp.map((val) => `${val} sht`), // เพิ่มหน่วยเหมือน m ในตัวอย่าง
+      textposition: "outside", // ให้ตัวเลขอยู่นอกแท่ง
+      textfont: {
+        size: 11,
+        color: "#1F2937",
+        family: "Inter, -apple-system, BlinkMacSystemFont, sans-serif",
+        weight: "600",
+      },
       hovertemplate:
         "<b>%{fullData.name}</b><br>" +
         "Time: %{x}<br>" +
-        "Value: %{y}<br>" +
+        "Value: %{y} sht<br>" +
         "<extra></extra>",
     };
 
@@ -81,7 +89,7 @@ const SummaryChart = ({
         shape: "spline",
         smoothing: 1.3,
       },
-      text: runTime.map((val) => `${val}m`),
+      text: runTime.map((val) => `${val} m`),
       textposition: "top center",
       textfont: {
         size: 11,
@@ -148,7 +156,7 @@ const SummaryChart = ({
       },
       yaxis: {
         title: {
-          text: "<b>Exposure</b>",
+          text: "<b>Output Exposure (sht)</b>",
           standoff: 25,
           font: {
             size: 14,
