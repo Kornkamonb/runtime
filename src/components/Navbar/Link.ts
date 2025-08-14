@@ -22,6 +22,10 @@ export const Link = () => {
         path: "/smart-runtime-lpi-lse/LPI_process_output_monitoring",
         label: "LPI Process Output Monitoring",
       },
+      {
+        path: "/smart-runtime-lpi-lse/Data_insight",
+        label: "Data insight (Today)",
+      },
     ],
   };
 

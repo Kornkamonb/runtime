@@ -16,6 +16,7 @@ import {
 const LPI_process_output_monitoring = React.lazy(
   () => import("@/pages/LPI_process_output_monitoring/main/main")
 );
+const Data_insight = React.lazy(() => import("@/pages/Data_insight/main/main"));
 
 function App() {
   const [themeColors, setThemeColors] = useState<any>({});
@@ -97,6 +98,10 @@ function App() {
                 <Route
                   path="/smart-runtime-lpi-lse/LPI_process_output_monitoring"
                   element={<LPI_process_output_monitoring />}
+                />
+                <Route
+                  path="/smart-runtime-lpi-lse/Data_insight"
+                  element={<Data_insight />}
                 />
               </Route>
             </Routes>

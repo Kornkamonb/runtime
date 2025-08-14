@@ -5,6 +5,7 @@ import { useLocation } from "react-router-dom";
 const titleMap = {
   "/smart-runtime-lpi-lse/LPI_process_output_monitoring":
     "LPI Process Output Monitoring",
+  "/smart-runtime-lpi-lse/Data_insight": "Data insight (Today)",
 };
 
 function Title() {
