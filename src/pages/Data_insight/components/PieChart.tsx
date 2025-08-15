@@ -105,7 +105,7 @@ const PieChart = ({
         bgcolor: "rgba(255, 255, 255, 0)",
         borderwidth: 0,
       },
-      margin: { l: 60, r: 90, t: 10, b: 10 },
+      margin: { l: 100, r: 50, t: 10, b: 10 },
       plot_bgcolor: "rgba(0,0,0,0)",
       paper_bgcolor: "rgba(0,0,0,0)",
       font: {
@@ -130,12 +130,12 @@ const PieChart = ({
     return { plotData: [tracePie], layout };
   }, [data, title]);
 
-  const config = {
-    responsive: true,
-    displayModeBar: false,
-    doubleClick: false,
-    scrollZoom: false,
-  };
+  // const config = {
+  //   responsive: true,
+  //   displayModeBar: false,
+  //   doubleClick: false,
+  //   scrollZoom: false,
+  // };
 
   if (!data?.length) {
     return (
@@ -170,7 +170,6 @@ const PieChart = ({
       <Plot
         data={plotData as any}
         layout={layout}
-        config={config}
         useResizeHandler
         style={{ height: "400px", width: "100%" }}
       />

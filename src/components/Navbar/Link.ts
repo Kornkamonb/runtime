@@ -19,12 +19,16 @@ export const Link = () => {
     Iconsmain: Iconsmain, // ใช้การ import รูปภาพที่ถูกต้อง
     SubPath: [
       {
-        path: "/smart-runtime-lpi-lse/LPI_process_output_monitoring",
+        path: "/smart-runtime-lpi-lse/LPI-process-output-monitoring",
         label: "LPI Process Output Monitoring",
       },
       {
-        path: "/smart-runtime-lpi-lse/Data_insight",
+        path: "/smart-runtime-lpi-lse/Data-insight",
         label: "Data insight (Today)",
+      },
+      {
+        path: "/smart-runtime-lpi-lse/Data-insight-yesterday",
+        label: "Data insight (Yesterday)",
       },
     ],
   };

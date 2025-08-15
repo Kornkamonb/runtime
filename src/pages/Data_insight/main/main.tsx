@@ -41,17 +41,17 @@ const Data_insight = () => {
     },
     {
       field: "sum_exp",
-      headerName: "Exposure(sht)",
+      headerName: "Exposure (sht)",
       type: "number",
-      minWidth: 150,
+      minWidth: 180,
       headerAlign: "center",
       align: "center",
     },
     {
       field: "sum_retry_exp",
-      headerName: "Retry Exp",
+      headerName: "Retry Exposure",
       type: "number",
-      minWidth: 150,
+      minWidth: 180,
       headerAlign: "center",
       align: "center",
     },
@@ -59,7 +59,7 @@ const Data_insight = () => {
       field: "perc_retry_pie",
       headerName: "%Retry",
       type: "number",
-      minWidth: 100,
+      minWidth: 160,
       headerAlign: "center",
       align: "center",
     },
@@ -67,23 +67,24 @@ const Data_insight = () => {
 
   return (
     <div>
-      <div className="grid grid-cols-1 mb-4 gap-4">
-        <div className="col-span-1">
-          <SummaryChart data={chartData} />
+      <div className="p-2">
+        <div className="grid grid-cols-1 mb-4 gap-4">
+          <div className="col-span-1">
+            <SummaryChart data={chartData} />
+          </div>
         </div>
-      </div>
-      <div className="grid grid-cols-7 mb-4 gap-4">
-        <div className="col-span-3">
-          <PieChart data={chartData} />
-        </div>
-        <div className="col-span-4">
-          <Table_MUIX
-            datas={chartData}
-            columns={columns}
-            not_show_Count={false}
-            loading={loadingTable}
-            height={450}
-          />
+        <div className="grid grid-cols-7 mb-2 gap-4">
+          <div className="col-span-3">
+            <PieChart data={chartData} />
+          </div>
+          <div className="col-span-4">
+            <Table_MUIX
+              datas={chartData}
+              columns={columns}
+              not_show_Count={false}
+              loading={loadingTable}
+            />
+          </div>
         </div>
       </div>
     </div>

@@ -18,6 +18,10 @@ const LPI_process_output_monitoring = React.lazy(
 );
 const Data_insight = React.lazy(() => import("@/pages/Data_insight/main/main"));
 
+const Data_insight_yesterday = React.lazy(
+  () => import("@/pages/Data_insight_yesterday/main/main")
+);
+
 function App() {
   const [themeColors, setThemeColors] = useState<any>({});
 
@@ -90,18 +94,23 @@ function App() {
                   index
                   element={
                     <Navigate
-                      to="/smart-runtime-lpi-lse/LPI_process_output_monitoring"
+                      to="/smart-runtime-lpi-lse/LPI-process-output-monitoring"
                       replace
                     />
                   }
                 />
                 <Route
-                  path="/smart-runtime-lpi-lse/LPI_process_output_monitoring"
+                  path="/smart-runtime-lpi-lse/LPI-process-output-monitoring"
                   element={<LPI_process_output_monitoring />}
                 />
                 <Route
-                  path="/smart-runtime-lpi-lse/Data_insight"
+                  path="/smart-runtime-lpi-lse/Data-insight"
                   element={<Data_insight />}
+                />
+
+                <Route
+                  path="/smart-runtime-lpi-lse/Data-insight-yesterday"
+                  element={<Data_insight_yesterday />}
                 />
               </Route>
             </Routes>

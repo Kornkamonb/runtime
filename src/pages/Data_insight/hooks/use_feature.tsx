@@ -14,12 +14,10 @@ export const Use_feature = () => {
     try {
       setLoadingTable(true);
       const response = await axios.get(url);
-      const chartDataWithID = response.data.data.map(
-        (item: any, index: number) => ({
-          id: `${item.mc}-${item.date_group}`, // หรือ index + 1 ก็ได้
-          ...item,
-        })
-      );
+      const chartDataWithID = response.data.data.map((item: any) => ({
+        id: `${item.mc}-${item.date_group}`, // หรือ index + 1 ก็ได้
+        ...item,
+      }));
 
       setChartData(chartDataWithID);
     } catch (err: any) {
@@ -34,6 +32,7 @@ export const Use_feature = () => {
   }, []);
 
   return {
+    error,
     chartData,
     setChartData,
     loadingTable,

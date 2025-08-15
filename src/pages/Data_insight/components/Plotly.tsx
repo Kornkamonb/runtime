@@ -214,6 +214,7 @@ const SummaryChart = ({
               "SF Pro Display, Inter, -apple-system, BlinkMacSystemFont, sans-serif",
           },
         },
+        range: [0, 2000],
         rangemode: "tozero",
         showgrid: true,
         gridcolor: "rgba(156, 163, 175, 0.1)",
@@ -227,7 +228,7 @@ const SummaryChart = ({
         linecolor: "#E5E7EB",
         linewidth: 2,
       },
-      margin: { l: 90, r: 120, t: 80, b: 120 },
+      margin: { l: 90, r: 120, t: 50, b: 100 },
       plot_bgcolor: "rgba(249, 250, 251, 0.5)",
       paper_bgcolor: "#FFFFFF",
       legend: {
@@ -267,17 +268,17 @@ const SummaryChart = ({
     return { plotData, layout };
   }, [data, title]);
 
-  const config = {
-    responsive: true,
-    displayModeBar: false,
-    toImageButtonOptions: {
-      format: "png",
-      filename: "production_analytics",
-      height: 400,
-      width: 1200,
-      scale: 2,
-    },
-  };
+  // const config = {
+  //   responsive: true,
+  //   displayModeBar: false,
+  //   toImageButtonOptions: {
+  //     format: "png",
+  //     filename: "production_analytics",
+  //     height: 350,
+  //     width: 1200,
+  //     scale: 2,
+  //   },
+  // };
 
   if (!data?.length) {
     return (
@@ -294,14 +295,13 @@ const SummaryChart = ({
   }
 
   return (
-    <div className="bg-gradient-to-br from-white via-gray-50/30 to-blue-50/20 rounded-2xl border border-gray-200/60 p-6 shadow-xl shadow-gray-200/40 backdrop-blur-sm">
+    <div className="bg-gradient-to-br from-white via-gray-50/30 to-blue-50/20 rounded-2xl border border-gray-200/60 p-2 shadow-xl shadow-gray-200/40 backdrop-blur-sm">
       <Plot
         data={plotData as any}
         layout={layout}
-        config={config}
         useResizeHandler
         style={{
-          height: "400px",
+          height: "350px",
           width: "100%",
         }}
       />

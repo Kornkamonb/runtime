@@ -91,7 +91,7 @@ interface Props_Type {
   columns: any;
   not_show_Count: any;
   loading: any;
-  height?: number;
+  // height?: number;
 }
 
 function Table_MUIX({
@@ -99,8 +99,8 @@ function Table_MUIX({
   columns,
   not_show_Count,
   loading,
-  height,
-}: Props_Type) {
+}: // height,
+Props_Type) {
   const [rowSelectionModel, setRowSelectionModel] = React.useState([]);
   const [dataTable, setdataTable] = React.useState([]);
 
