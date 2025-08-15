@@ -94,13 +94,13 @@ function App() {
                   index
                   element={
                     <Navigate
-                      to="/smart-runtime-lpi-lse/LPI-process-output-monitoring"
+                      to="/smart-runtime-lpi-lse/LPI_process_output_monitoring"
                       replace
                     />
                   }
                 />
                 <Route
-                  path="/smart-runtime-lpi-lse/LPI-process-output-monitoring"
+                  path="/smart-runtime-lpi-lse/LPI_process_output_monitoring"
                   element={<LPI_process_output_monitoring />}
                 />
                 <Route
