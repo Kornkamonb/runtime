@@ -110,7 +110,7 @@ const LPI_process_output_monitoring = () => {
     {
       field: "auto_output",
       headerName: "Auto Output",
-      minWidth: 130,
+      minWidth: 100,
       flex: 1,
       headerAlign: "center",
       align: "center",
@@ -134,7 +134,7 @@ const LPI_process_output_monitoring = () => {
     {
       field: "total_cycle_time",
       headerName: "C/T (min per lot)",
-      minWidth: 90,
+      minWidth: 150,
       flex: 1,
       type: "number",
       headerAlign: "center",
@@ -185,7 +185,7 @@ const LPI_process_output_monitoring = () => {
     {
       field: "percent_run_4hr",
       headerName: "Run% (4hr)",
-      minWidth: 120,
+      minWidth: 100,
       flex: 1,
       type: "number",
       headerAlign: "center",
@@ -206,7 +206,7 @@ const LPI_process_output_monitoring = () => {
     {
       field: "auto_check_runtime",
       headerName: "Runtime Judge",
-      minWidth: 150,
+      minWidth: 140,
       flex: 1,
       headerAlign: "center",
       align: "center",

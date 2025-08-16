@@ -35,7 +35,7 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
     {
       field: "period",
       headerName: "Period",
-      minWidth: 160,
+      minWidth: 180,
       headerAlign: "center",
       align: "center",
     },
@@ -82,7 +82,7 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
     {
       field: "exp_sht",
       headerName: "EXP SHT",
-      minWidth: 80,
+      minWidth: 100,
       type: "number",
       headerAlign: "center",
       align: "center",
@@ -90,7 +90,7 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
     {
       field: "no_exp_sht",
       headerName: "No EXP SHT",
-      minWidth: 80,
+      minWidth: 120,
       type: "number",
       headerAlign: "center",
       align: "center",
@@ -98,38 +98,38 @@ const PosmItemDialog: React.FC<PosmItemDialogProps> = ({
     {
       field: "total_output_sht",
       headerName: "Total SHT",
-      minWidth: 40,
+      minWidth: 120,
       type: "number",
       headerAlign: "center",
       align: "center",
     },
-    {
-      field: "ev_output",
-      headerName: "EV Output",
-      minWidth: 120,
-      headerAlign: "center",
-      align: "center",
-      renderCell: (params: any) => {
-        const is_pass = params.value;
-        return (
-          <div
-            className={`w-full h-6 flex items-center justify-center rounded-full ${
-              is_pass === "KEEP"
-                ? "bg-lime-400 text-success-content"
-                : is_pass === "NOT KEEP"
-                ? "bg-red-500 text-white"
-                : ""
-            }`}
-          >
-            {params.value}
-          </div>
-        );
-      },
-    },
+    // {
+    //   field: "ev_output",
+    //   headerName: "EV Output",
+    //   minWidth: 120,
+    //   headerAlign: "center",
+    //   align: "center",
+    //   renderCell: (params: any) => {
+    //     const is_pass = params.value;
+    //     return (
+    //       <div
+    //         className={`w-full h-6 flex items-center justify-center rounded-full ${
+    //           is_pass === "KEEP"
+    //             ? "bg-lime-400 text-success-content"
+    //             : is_pass === "NOT KEEP"
+    //             ? "bg-red-500 text-white"
+    //             : ""
+    //         }`}
+    //       >
+    //         {params.value}
+    //       </div>
+    //     );
+    //   },
+    // },
     {
       field: "percent_retry_exp",
       headerName: "Retry (%)",
-      minWidth: 80,
+      minWidth: 120,
       type: "number",
       headerAlign: "center",
       align: "center",
