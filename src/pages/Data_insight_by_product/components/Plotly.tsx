@@ -201,13 +201,6 @@ const SummaryChart = ({
     return { plotData, layout };
   }, [data, title]);
 
-  const config = {
-    responsive: true,
-    displayModeBar: false,
-    doubleClick: "reset",
-    scrollZoom: false,
-  };
-
   if (!data?.length) {
     return (
       <div className="rounded-2xl border-2 border-dashed border-gray-300 p-12 bg-gradient-to-br from-gray-50 to-gray-100 text-gray-500 flex flex-col items-center justify-center min-h-[400px]">
