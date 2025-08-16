@@ -133,7 +133,7 @@ const LPI_process_output_monitoring = () => {
     },
     {
       field: "total_cycle_time",
-      headerName: "C/T (min)",
+      headerName: "C/T (min per lot)",
       minWidth: 90,
       flex: 1,
       type: "number",

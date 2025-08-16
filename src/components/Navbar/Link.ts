@@ -30,6 +30,10 @@ export const Link = () => {
         path: "/smart-runtime-lpi-lse/Data-insight-yesterday",
         label: "Data insight (Yesterday)",
       },
+      {
+        path: "/smart-runtime-lpi-lse/Data-insight-by-product",
+        label: "Data insight by product",
+      },
     ],
   };
 

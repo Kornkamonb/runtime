@@ -268,18 +268,6 @@ const SummaryChart = ({
     return { plotData, layout };
   }, [data, title]);
 
-  // const config = {
-  //   responsive: true,
-  //   displayModeBar: false,
-  //   toImageButtonOptions: {
-  //     format: "png",
-  //     filename: "production_analytics",
-  //     height: 350,
-  //     width: 1200,
-  //     scale: 2,
-  //   },
-  // };
-
   if (!data?.length) {
     return (
       <div className="flex items-center justify-center h-64 bg-gradient-to-br from-gray-50 to-gray-100 rounded-2xl border border-gray-200">

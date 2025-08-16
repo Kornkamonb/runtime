@@ -1,0 +1,32 @@
+import React from "react";
+import { Dialog, DialogContent, Button } from "@mui/material";
+import SummaryChart from "./Plotly";
+
+interface ChartDialogProps {
+  open: boolean;
+  onClose: () => void;
+  data: any[];
+  title: string;
+}
+
+const ChartDialog: React.FC<ChartDialogProps> = ({
+  open,
+  onClose,
+  data,
+  title,
+}) => {
+  return (
+    <Dialog open={open} onClose={onClose} maxWidth="xl" fullWidth>
+      <DialogContent>
+        <div className="w-full mb-6 mt-2">
+          <SummaryChart data={data} title={title} />
+        </div>
+        <Button onClick={onClose} sx={{ mt: 4 }}>
+          Close
+        </Button>
+      </DialogContent>
+    </Dialog>
+  );
+};
+
+export default ChartDialog;

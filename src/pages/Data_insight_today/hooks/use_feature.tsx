@@ -9,7 +9,7 @@ export const Use_feature = () => {
   const fetchChartData = async () => {
     const url = `${
       import.meta.env.VITE_IP_API_NEST
-    }/smart-runtime-lpi-lse/data-insight/get-data`;
+    }/smart-runtime-lpi-lse/data-insight-today/get-data`;
 
     try {
       setLoadingTable(true);

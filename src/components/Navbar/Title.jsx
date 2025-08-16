@@ -7,6 +7,7 @@ const titleMap = {
     "LPI Process Output Monitoring",
   "/smart-runtime-lpi-lse/Data-insight": "Data insight (Today)",
   "/smart-runtime-lpi-lse/Data-insight-yesterday": "Data insight (Yesterday)",
+  "/smart-runtime-lpi-lse/Data-insight-by-product": "Data insight by product",
 };
 
 function Title() {

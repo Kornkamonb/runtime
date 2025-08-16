@@ -16,10 +16,16 @@ import {
 const LPI_process_output_monitoring = React.lazy(
   () => import("@/pages/LPI_process_output_monitoring/main/main")
 );
-const Data_insight = React.lazy(() => import("@/pages/Data_insight/main/main"));
+const Data_insight = React.lazy(
+  () => import("@/pages/Data_insight_today/main/main")
+);
 
 const Data_insight_yesterday = React.lazy(
   () => import("@/pages/Data_insight_yesterday/main/main")
+);
+
+const Data_insight_by_product = React.lazy(
+  () => import("@/pages/Data_insight_by_product/main/main")
 );
 
 function App() {
@@ -111,6 +117,10 @@ function App() {
                 <Route
                   path="/smart-runtime-lpi-lse/Data-insight-yesterday"
                   element={<Data_insight_yesterday />}
+                />
+                <Route
+                  path="/smart-runtime-lpi-lse/Data-insight-by-product"
+                  element={<Data_insight_by_product />}
                 />
               </Route>
             </Routes>
